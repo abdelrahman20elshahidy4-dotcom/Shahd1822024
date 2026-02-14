@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>For Shahd 🤍</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #ffd6e8, #ffffff);
+  font-family: Arial, sans-serif;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* قلوب الخلفية */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  color: pink;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* باسورد */
+#passwordBox {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.1);
+  z-index: 10;
+}
+
+#passwordBox input {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  width: 200px;
+  margin-bottom: 10px;
+}
+
+#passwordBox button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #ff7aa2;
+  color: white;
+  font-size: 16px;
+}
+
+/* المحتوى */
+#content {
+  display: none;
+  max-width: 600px;
+  margin: auto;
+  padding: 30px 20px;
+  position: relative;
+  z-index: 5;
+}
+
+h1 {
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+#countdown {
+  margin: 15px 0 25px;
+  color: #555;
+  font-size: 18px;
+}
+
+img {
+  width: 260px;
+  border-radius: 20px;
+  margin-bottom: 25px;
+}
+
+p {
+  font-size: 17px;
+  line-height: 2;
+  color: #333;
+}
+</style>
+</head>
+
+<body>
+
+<div id="passwordBox">
+  <h2>🤍 Enter the password 🤍</h2>
+  <input type="password" id="pass" placeholder="Password">
+  <br>
+  <button onclick="checkPass()">Enter</button>
+</div>
+
+<div id="content">
+  <h1 id="name"></h1>
+
+  <div id="countdown"></div>
+
+  <img src="photo.jpg" alt="our photo">
+
+  <p>
+  شهد…<br><br>
+  في ناس بتيجي في حياتنا من غير مقدمات،  
+  ولا وعود،  
+  بس أول ما تدخل نحس إن في حاجة جوا القلب كانت ناقصة وكملت.  
+  <br><br>
+  وجودك في حياتي ما غيّرش الدنيا،  
+  لكنه غيّر إحساسي بيها.  
+  بقيت أهدى،  
+  وأطمن،  
+  وأشوف الحاجات بشكل أوضح.  
+  <br><br>
+  لما أتعب بلاقي اسمك بيهدّي،  
+  ولما أتلخبط بحس إنك أوضح نقطة في يومي.  
+  <br><br>
+  أنا مش بعرف أتكلم كتير،  
+  بس قلبي عمره ما كان محتار ناحيتك.  
+  كل يوم بيعد،  
+  وكل موقف،  
+  بيأكدلي إن اختياري ليكي كان صح.  
+  <br><br>
+  18 / 2 مش مجرد تاريخ،  
+  ده يوم ليه إحساس خاص،  
+  وذكرى قريبة من قلبي،  
+  عشان مرتبطة بيكي.  
+  <br><br>
+  <strong>Abdelrahman 🤍</strong><br>
+  ❤️ 💕 💖 🤍
+  </p>
+</div>
+
+<script>
+// باسورد
+function checkPass() {
+  var password = document.getElementById("pass").value;
+  if (password === "shahd1822024") {
+    document.getElementById("passwordBox").style.display = "none";
+    document.getElementById("content").style.display = "block";
+    typeName();
+  } else {
+    alert("Wrong password 🤍");
+  }
+}
+
+// كتابة الاسم حرف حرف (بالإنجليزي)
+const text = "Shahd 🤍";
+let i = 0;
+function typeName() {
+  if (i < text.length) {
+    document.getElementById("name").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeName, 300);
+  }
+}
+
+// عداد الوقت من 18/2/2024
+const targetDate = new Date("2024-02-18T00:00:00").getTime();
+setInterval(() => {
+  const now = new Date().getTime();
+  const diff = now - targetDate;
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+  document.getElementById("countdown").innerHTML =
+    `⏳ ${days} days • ${hours} hours • ${minutes} minutes`;
+}, 1000);
+
+// قلوب متحركة
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 20) + "px";
+  heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 7000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
